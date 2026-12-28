@@ -1,0 +1,24 @@
+// node build.js <episode>  -> work/<episode>/page.html + timing.json ; checks the claim with official AND map-measured areas
+const fs=require('fs'),topo=require('topojson-client'),d3=require('d3-geo');const {A,E}=require('./eps.js');
+const ep=process.argv[2],e=E[ep];const t=JSON.parse(fs.readFileSync('node_modules/world-atlas/countries-10m.json')),O=t.objects.countries,S=6371.0088**2;
+const AFR=`Algeria,Angola,Benin,Botswana,Burkina Faso,Burundi,Cameroon,Central African Rep.,Chad,Congo,Dem. Rep. Congo,Côte d'Ivoire,Djibouti,Egypt,Eq. Guinea,Eritrea,eSwatini,Ethiopia,Gabon,Gambia,Ghana,Guinea,Guinea-Bissau,Kenya,Lesotho,Liberia,Libya,Madagascar,Malawi,Mali,Mauritania,Morocco,Mozambique,Namibia,Niger,Nigeria,Rwanda,Senegal,Sierra Leone,Somalia,Somaliland,South Africa,S. Sudan,Sudan,Tanzania,Togo,Tunisia,Uganda,W. Sahara,Zambia,Zimbabwe,Bir Tawil`.split(',');
+const area=p=>d3.geoArea({type:'Polygon',coordinates:p});
+const get=(id,min=150)=>{let g;if(id==='AF'){const gs=O.geometries.filter(x=>AFR.includes(x.properties.name));const miss=AFR.filter(n=>!gs.some(x=>x.properties.name===n));if(miss.length)console.log('missing',miss);g=topo.merge(t,gs);min=20000}else g=topo.feature(t,O.geometries.find(x=>x.properties.name===A[id][0])&&{type:'GeometryCollection',geometries:[O.geometries.find(x=>x.properties.name===A[id][0])]}).features[0].geometry;
+ let ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+ if(['fr','es','pt','nl','dk'].includes(id))ps=ps.filter(p=>{const c=d3.geoCentroid({type:'Polygon',coordinates:p});return c[0]>-11&&c[0]<31&&c[1]>34&&c[1]<61});
+ const full=ps.reduce((s,p)=>s+area(p),0)*S;ps=ps.filter(p=>area(p)*S>(['ru','ca','us','gl','au'].includes(id)?6000:min)).map(p=>[p[0]]);
+ return{type:'MultiPolygon',coordinates:ps,full}};
+const R=Math.PI/180;const thin=(r,k)=>{const o=[];let l=null;for(const q of r){const x=[Math.round(q[0]*k)/k,Math.round(q[1]*k)/k];if(!l||x[0]!==l[0]||x[1]!==l[1])o.push(x);l=x}return o};
+const polar=(g,big)=>{const c=d3.geoCentroid(g);return{c,rings:g.coordinates.map(p=>thin(p[0],big?8:60).map(q=>[+(()=>{const dl=(q[0]-c[0])*R;return Math.atan2(Math.sin(dl)*Math.cos(q[1]*R),Math.cos(c[1]*R)*Math.sin(q[1]*R)-Math.sin(c[1]*R)*Math.cos(q[1]*R)*Math.cos(dl))})().toFixed(5),+d3.geoDistance(c,q).toFixed(6)]))}};
+const bg=get(e.big),mv=get(e.mover),wide=['AF','au','us','ru','gl'];const big=polar(bg,wide.includes(e.big)),mover=polar(mv,wide.includes(e.mover));
+let b=[9,9,-9,-9];big.rings.flat().forEach(([a,d])=>{const r=2*Math.sin(d/2),X=r*Math.sin(a),Y=-r*Math.cos(a);b=[Math.min(b[0],X),Math.min(b[1],Y),Math.max(b[2],X),Math.max(b[3],Y)]});
+const SK=Math.min(880/(b[2]-b[0]),800/(b[3]-b[1])),SC=[540-(b[0]+b[2])/2*SK,1230-(b[1]+b[3])/2*SK];
+const pal=['#3D7BFF','#FFB81C','#F0454B','#25B56B','#8A5CF6','#1FC3E0','#FF8A34','#C2E04A','#FF7DB8','#4FD6A8','#E05BD8','#FFD84D','#6FA8FF','#FF6B5E'];
+let so=0,sg=0;const cache={};const C=e.items.map((id,i)=>{const g=cache[id]||(cache[id]=get(id));so+=A[id][2];sg+=g.full;const p=polar(g,wide.includes(id)||e.big==='AF');return{id,n:A[id][1],lab:e.items.every(x=>x===e.items[0])?String(i+1):A[id][1],a:A[id][2],col:pal[i%14],pts:p.rings.map(r=>r.map(([a,d])=>{const q=2*Math.sin(d/2)*SK;return[+(q*Math.sin(a)).toFixed(1),+(-q*Math.cos(a)).toFixed(1)]})),geo:e.big==='AF'?[]:g.coordinates.map(p=>thin(p[0],30)),flag:'data:image/svg+xml;base64,'+fs.readFileSync(`node_modules/flag-icons/flags/1x1/${id}.svg`).toString('base64')}});
+const ok=so<A[e.big][2]&&sg<bg.full;console.log(ep,'official',so,'/',A[e.big][2],'| map',Math.round(sg),'/',Math.round(bg.full),ok?'OK':'*** CLAIM FAILS ***');if(!ok)process.exit(1);
+const n=C.length,durs=e.durs||C.map((_,i)=>+(Math.max(.72,(i<2?1.75-.2*i:1.45-.1*i))*(n>10?.92:1)).toFixed(3));
+const f64=f=>fs.readFileSync(f).toString('base64');const font=(fam,pk,w)=>['arabic','latin'].map(s=>`@font-face{font-family:${fam};font-weight:${w};src:url(data:font/woff2;base64,${f64(`node_modules/@fontsource/${pk}/files/${pk}-${s}-${w}-normal.woff2`)});${s==='arabic'?'unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F':''}}`).join('');
+let T=7.7;const ST=durs.map(d=>{const s=T;T+=d;return s});const TE=T,DUR=+(Math.ceil((TE+7.1)*30)/30).toFixed(4);
+const same=e.big===e.mover;const D={C,big,mover,same,SK,SC,TOTAL:A[e.big][2],e:{...e,name:A[e.mover][1]},ST,durs,TE,DUR,tex:'data:image/jpeg;base64,'+f64(wide.includes(e.big)?'world.jpg':'merc.jpg'),texB:wide.includes(e.big)?[-180,85,180,-85]:[-35,72,75,-5]};
+fs.mkdirSync('work/'+ep,{recursive:true});fs.writeFileSync(`work/${ep}/timing.json`,JSON.stringify({ST,durs,TE,DUR,root:e.root,bpm:e.bpm,frames:Math.round(DUR*30)}));
+fs.writeFileSync(`work/${ep}/page.html`,`<meta charset=utf8><style>${font('Lal','lalezar',400)}${font('Cai','cairo',800)}body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas><script>const D=${JSON.stringify(D)};</script><script>${fs.readFileSync('scene.js')}</script>`);
