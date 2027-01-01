@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><meta charset=utf8><link rel=stylesheet href=base.css><style>
+html{direction:ltr;overflow:hidden}body{height:1920px;background:#ffc9b5;direction:ltr;position:relative;color:#16224a}
+section{position:absolute;inset:0;overflow:hidden;visibility:hidden}section>svg{position:absolute;inset:0;width:1080px;height:1920px}
+.t{position:absolute;left:40px;right:40px;text-align:center;font-weight:900;line-height:1.28;white-space:nowrap;direction:rtl}
+text{font-family:C;font-weight:900;text-anchor:middle;fill:#16224a}.w{fill:#fff}
+.chip{left:0;right:0;margin:auto;width:max-content;padding:2px 50px 12px;line-height:1.55!important;border-radius:60px;background:#16224a;color:#fff}</style><body>
+<section id=s0 style="background:#ffc9b5"><svg id=v0></svg><div class=t style="top:225px;font-size:124px">جهازك بيفتح<br><span style="color:#d6283f">على مهله؟</span></div></section>
+<section id=s1 style="background:#ffdf8e"><svg id=v1></svg><div class=t style="top:225px;font-size:106px">فيه برامج بتفتح<br><span style="color:#c42f00">لوحدها معاه</span></div></section>
+<section id=s2 style="background:#bcdcff"><svg id=v2></svg><div class=t style="top:225px;font-size:100px">كليك يمين على <span class=ltr>Start</span><br><span style="color:#1f45d8">وافتح <span class=ltr>Task Manager</span></span></div></section>
+<section id=s3 style="background:#bcdcff"><svg id=v3></svg><div class=t style="top:225px;font-size:112px">اللي مش محتاجه<br><span style="color:#1f45d8">اعمله <span class=ltr>Disable</span></span></div><div class="t chip" id=c3 style="top:1400px;font-size:62px">البرنامج مش هيتمسح</div></section>
+<section id=s4 style="background:#b5efcf"><svg id=v4></svg><div class=t style="top:225px;font-size:128px">بس سيب دول<br><span style="color:#00754a">شغالين</span></div><div class="t chip" id=c4 style="top:1390px;font-size:60px">مش عارف ده إيه؟ اسأل الأول</div></section>
+<section id=s5 style="background:#fff"><svg id=v5></svg><img src=logo.png id=lg style="position:absolute;width:380px;left:350px;top:225px;border-radius:50%"><div class=t style="top:650px;font-size:98px">كام برنامج<br><span style="color:#1f45d8">بيفتح لوحده عندك؟</span></div>
+<div class=t id=ph style="direction:ltr;left:70px;right:70px;top:960px;font-size:120px;background:#16224a;color:#fff;border-radius:30px;line-height:1.5">01094477694</div><div class=t style="top:1170px;font-size:58px">العامرية، الإسكندرية</div></section>
+<script>
+const N='#16224a',T=[0,4,8.6,13.2,18.4,22,26],$=q=>document.querySelector(q),cl=x=>Math.min(1,Math.max(0,x)),e=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)},
+bk=x=>{x=cl(x);return x?1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2):0},mix=(a,b,p)=>a+(b-a)*p,S=Math.sin;
+const C=['#ff5d73','#ffb31a','#7a5cff','#12b886','#2f9bff','#ff7ac6','#ff7a33'];
+const G=[ // رموز أصلية عامة
+'<path d="M-30 -14h60a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-36l-16 14v-14h-8a8 8 0 0 1-8-8v-20a8 8 0 0 1 8-8z" fill=#fff />',
+'<path d="M-14 24V-16L22 -22V18" stroke=#fff stroke-width=9 fill=none /><circle cx=-23 cy=24 r=11 fill=#fff /><circle cx=13 cy=18 r=11 fill=#fff />',
+'<rect x=-40 y=-14 width=80 height=42 rx=20 fill=#fff /><path d="M-20 -2v18M-29 7h18" stroke=#7a5cff stroke-width=7 /><circle cx=20 cy=7 r=7 fill=#7a5cff />',
+'<path d="M-28 26a17 17 0 0 1 0-34a25 25 0 0 1 48-4a19 19 0 0 1 6 38z" fill=#fff />',
+'<rect x=-36 y=-12 width=50 height=38 rx=8 fill=#fff /><path d="M18 2L38 -10V24L18 12z" fill=#fff />',
+'<path d="M-34 -8h22l6 -8h12l6 8h22v36h-68z" fill=#fff /><circle cy=8 r=11 fill=#ff7ac6 />',
+'<path d="M0 -18V12M-14 0L0 14L14 0M-28 26H28" stroke=#fff stroke-width=9 fill=none stroke-linecap=round stroke-linejoin=round />'];
+const face=(mood,ph)=>mood=='z'?`<path d="M-34 -32q10 10 20 0M14 -32q10 10 20 0" stroke=${N} stroke-width=7 fill=none stroke-linecap=round />`:
+`<g fill=#fff><circle cx=-24 cy=-36 r=17 /><circle cx=24 cy=-36 r=17 /></g><g fill=${N}><circle cx=${-24+5*S(ph)} cy=-34 r=8 /><circle cx=${24+5*S(ph)} cy=-34 r=8 /></g>`;
+const app=(i,x,y,r=0,s=1,o={})=>{const a=o.run?S(o.run)*34:0,a2=-a,c=o.mood=='z'?'#9aa6bf':C[i];return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s*(o.sx||1)} ${s*(o.sy||1)})">
+<path d="M-28 60L${-28+a*.8} ${96-Math.abs(a)*.3}h14M28 60L${28+a2*.8} ${96-Math.abs(a2)*.3}h14" stroke=${N} stroke-width=11 fill=none stroke-linecap=round stroke-linejoin=round />
+<rect x=-75 y=-75 width=150 height=145 rx=38 fill=${c} stroke=${N} stroke-width=9 />${face(o.mood,o.ph||0)}<g transform="translate(0 24)">${G[i]}</g></g>`};
+const lap=(x,y,s,sq,inner)=>`<g transform="translate(${x} ${y}) scale(${s} ${s*sq})"><rect x=-320 y=-440 width=640 height=430 rx=34 fill=${N} /><rect x=-292 y=-412 width=584 height=374 rx=14 fill=#f4f8ff />${inner}<path d="M-400 -14H400L376 36H-376Z" fill=#d7deee stroke=${N} stroke-width=10 stroke-linejoin=round /><rect x=-70 y=-14 width=140 height=14 rx=7 fill=${N} /></g>`;
+const desk=(c,c2)=>`<rect y=1490 width=1080 height=430 fill=${c} /><rect y=1490 width=1080 height=20 fill=${c2} />`;
+const spin=(t,y)=>[...Array(8)].map((_,k)=>{const a=k*Math.PI/4,p=((t*1.1*8-k)%8+8)%8/8;return `<circle cx=${Math.cos(a)*58} cy=${y+S(a)*58} r=12 fill=#1f45d8 opacity=${.15+.85*(1-p)} />`}).join('');
+const cur=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${1.1*(1-.2*k)})" d="M0 0V92L24 70L42 108L62 98L44 62L76 60Z" fill=#fff stroke=${N} stroke-width=9 stroke-linejoin=round />`;
+const pulse=(l,a,d=.3)=>S(Math.PI*cl((l-a)/d));
+const PILE=[[300,925,0],[460,925,1],[620,925,2],[780,925,3],[385,755,4],[545,755,5],[705,755,6]];
+window.seek=t=>{for(let i=0;i<6;i++){const s=$('#s'+i),on=t>=T[i]&&(i==5||t<T[i+1]+.6);s.style.visibility=on?'visible':'hidden';if(on)s.style.clipPath=i==0||i==3?'none':`circle(${io((t-T[i])/.55)*1750}px at 540px 1250px)`}
+$('#s3').style.opacity=1;
+let l=t;
+if(l<5){let sq=1,h='';PILE.forEach((p,k)=>{const st=[-9,-.35,.15,.75,1.25,1.75,2.2][k],u=cl((l-st)/.42),y=mix(-150,p[1],u*u),q=pulse(l,st+.42,.3);if(l>=st+.42)sq-=.07*pulse(l,st+.42,.3);h+=app(p[2],p[0]+(k>3?4:3)*S(l*9+k)*(u==1),y+(u==1?8*pulse(l,2.62,.3):0),(1-u)*(k%2?30:-30)+2*S(l*5+k),1,{ph:l*3+k,sy:1-.18*q,sx:1+.12*q})});
+$('#v0').innerHTML=desk('#a8532f','#8a3f20')+lap(540,1450,1,sq,spin(t,-240)+`<text y=-95 font-size=50 direction=rtl>لسه بيحمّل...</text>`)+h}
+l=t-T[1];
+if(l>=0&&l<5.3){let h='',nudge=0,inn=0;for(let k=0;k<6;k++){const u=(l-.25-k*.58)/1.35;if(u>=1)inn++;nudge+=pulse(l,1.5+k*.58,.25);if(u>0&&u<1){const x=mix(-120,800,u),z=cl((u-.82)/.18);h+=app(k,x,1385-Math.abs(S(l*13+k))*26-z*110,6,1-.75*z,{run:l*16+k*2,ph:1.5})}}
+const pr=.06+.05*inn+.01*S(l*3);
+$('#v1').innerHTML=desk('#c9762b','#a65b18')+`<g transform="translate(540 650)"><rect x=-400 y=-20 width=800 height=150 rx=40 fill=#fff stroke=${N} stroke-width=9 /><rect x=-365 y=28 width=730 height=54 rx=27 fill=#e3e8f5 /><rect x=-365 y=28 width=${730*pr} height=54 rx=27 fill=#d6283f /></g>`+
+lap(735,1450,.78*(1+.03*nudge),1-.03*nudge,spin(t,-235)+`<rect x=-90 y=-112 width=180 height=70 rx=35 fill=#ffdf8e stroke=${N} stroke-width=6 /><text y=-60 font-size=52>${inn}</text>`)+h}
+// نفس الشاشة في المشهدين 2 و3
+const panel=`<rect x=70 y=590 width=940 height=770 rx=46 fill=${N} /><rect x=100 y=620 width=880 height=710 rx=24 fill=#5f8dff /><clipPath id=cp><rect x=100 y=620 width=880 height=710 rx=24 /></clipPath><g clip-path=url(#cp)><circle cx=860 cy=760 r=230 fill=#7ea4ff /><circle cx=230 cy=1190 r=260 fill=#4c79ee /></g><path d="M100 1225H980V1306a24 24 0 0 1-24 24H124a24 24 0 0 1-24-24z" fill=#f4f8ff />`;
+l=t-T[2];
+if(l>=0&&l<5.3){const m=e((l-.7)/.7),hit=l>1.65,mn=bk((l-1.75)/.35),m2=e((l-2.5)/.6),hl=l>2.9;const cx=mix(mix(900,285,m),530,m2),cy=mix(mix(900,1275,m),1010,m2);
+const it=['Settings','Task Manager','Run'];
+$('#v2').innerHTML=panel+`<g transform="translate(240 1278) scale(${1-.12*pulse(l,1.5)})"><rect x=-110 y=-38 width=220 height=76 rx=22 fill=${hit?'#1f45d8':'#16224a'} /><text class=w y=17 font-size=48>Start</text></g>`+
+`<g transform="translate(130 1205) scale(${mn})"><rect width=560 height=400 y=-400 rx=30 fill=#fff stroke=${N} stroke-width=8 />`+it.map((n,k)=>`<g transform="translate(280 ${-330+k*130})">${k==1&&hl?`<rect x=-255 y=-56 width=510 height=112 rx=24 fill=#ffdf8e />`:''}<text y=20 font-size=${k==1?62:52} opacity=${k==1?1:.45}>${n}</text></g>`).join('')+'</g>'+
+`<g transform="translate(845 940) scale(${bk((l-.9)/.4)}) rotate(6)"><rect x=-95 y=-140 width=190 height=290 rx=95 fill=#fff stroke=${N} stroke-width=10 /><path d="M0 -140a95 95 0 0 1 95 95V-20H0z" fill=${pulse(l,1.5,.7)>.05||l<1.5&&S(l*14)>0?'#ff5d73':'#ffb3bf'} stroke=${N} stroke-width=10 /><rect x=-10 y=-110 width=20 height=54 rx=10 fill=${N} /></g>`+cur(cx,cy,pulse(l,1.5)+pulse(l,3.2))+
+(l>4.2?`<rect x=${mix(540,140,e((l-4.2)/.4))} y=${mix(980,660,e((l-4.2)/.4))} width=${800*e((l-4.2)/.4)} height=${640*e((l-4.2)/.4)} rx=30 fill=#fff stroke=${N} stroke-width=8 />`:'')}
+l=t-T[3];
+if(l>=0&&l<5.8){const D=[1.75,3.05],o0=l>D[0],o1=l>D[1],R=[[0,'شات',o0,1.05],[2,'ألعاب',o1,2.4],[6,'تحميل',false,99]];
+const P=[[0,800,1180],[.9,600,870],[1.1,600,870],[1.55,500,1255],[1.85,500,1255],[2.25,600,1015],[2.45,600,1015],[2.9,500,1255],[3.3,500,1255],[3.9,820,1275],[9,820,1275]];
+let x=800,y=1180;for(let k=1;k<P.length;k++)if(l>=P[k-1][0]){const p=io((l-P[k-1][0])/(P[k][0]-P[k-1][0]));x=mix(P[k-1][1],P[k][1],p);y=mix(P[k-1][2],P[k][2],p)}
+const press=pulse(l,1.6)+pulse(l,2.9),act=l>1.05&&l<D[0]||l>2.4&&l<D[1];
+$('#v3').innerHTML=panel+`<rect x=140 y=660 width=800 height=640 rx=30 fill=#fff stroke=${N} stroke-width=8 /><path d="M144 752V690a26 26 0 0 1 26-26H910a26 26 0 0 1 26 26V752Z" fill=#1f45d8 /><text class=w x=540 y=729 font-size=58>Startup apps</text>`+
+R.map((r,k)=>{const yy=835+k*146,off=r[2],tt=D[k]||99,g=e((l-.05-k*.1)/.35),sel=l>r[3]&&!off;return `<g transform="translate(${(1-g)*120} 0)" opacity=${g}><rect x=170 y=${yy-66} width=740 height=132 rx=26 fill=${off?'#e6eaf3':sel?'#ffdf8e':'#eef4ff'} />
+<text x=315 y=${yy+17} font-size=50 style="fill:${off?'#6b7690':'#00754a'}">${off?'Disabled':'Enabled'}</text>
+<text x=590 y=${yy+20} font-size=68 direction=rtl opacity=${off?.55:1}>${r[1]}</text>${app(r[0],825,yy+(off?-2:-4-Math.abs(S(l*6+k))*6),off?-8:0,.66,{mood:off?'z':'',ph:l*3+k})}${off?[0,1].map(j=>{const u=((l-tt)*.7+j*.5)%1;return `<text x=${745-u*22} y=${yy-4-u*36} font-size=${34+u*18} opacity=${1-u}>z</text>`}).join(''):''}</g>`}).join('')+
+`<g transform="translate(400 1242) scale(${1-.1*press})"><rect x=-215 y=-42 width=430 height=84 rx=24 fill=${act?'#d6283f':'#9aa6bf'} /><text class=w y=18 font-size=52>Disable</text></g>`+cur(x,y,pulse(l,.95)+press+pulse(l,2.3));
+$('#c3').style.transform=`scale(${bk((l-3.4)/.4)})`}
+l=t-T[4];
+if(l>=0&&l<4.3){const b=k=>bk((l-.15-k*.3)/.45),j=k=>-Math.abs(S(l*4+k*1.2))*18;
+const legs=`<path d="M-50 150V215h26M50 150V215h26" stroke=${N} stroke-width=18 fill=none stroke-linecap=round stroke-linejoin=round />`;
+const arm=(l>1.6?S(l*10)*8:0);
+$('#v4').innerHTML=`<rect x=70 y=1130 width=450 height=34 rx=17 fill=#16224a22 /><rect x=560 y=1130 width=450 height=34 rx=17 fill=#16224a22 />`+
+`<g transform="translate(295 ${925+j(0)}) scale(${b(0)})">${legs}<path d="M0 -215L165 -155V-10C165 90 90 150 0 185C-90 150 -165 90 -165 -10V-155Z" fill=#12b886 stroke=${N} stroke-width=13 stroke-linejoin=round /><g transform="translate(0 -20) scale(1.7)">${face('',l*3)}</g><path d="M-50 60L-12 98L60 20" stroke=#fff stroke-width=26 fill=none stroke-linecap=round stroke-linejoin=round /></g>`+
+`<g transform="translate(785 ${925+j(1)}) scale(${b(1)})">${legs}<path d="${[-90,-30,30,90].map(v=>`M${v} -205V-160M${v} 130V172M-205 ${v-15}H-160M160 ${v-15}H205`).join('')}" stroke=${N} stroke-width=16 stroke-linecap=round /><rect x=-165 y=-170 width=330 height=310 rx=46 fill=#2f9bff stroke=${N} stroke-width=13 /><g transform="translate(0 -5) scale(1.7)">${face('',l*3+1)}</g><path d="M-50 50Q0 95 50 50" stroke=#fff stroke-width=20 fill=none stroke-linecap=round /></g>`+
+`<text x=295 y=1290 font-size=72 direction=rtl opacity=${cl((l-.8)/.25)}>الأنتي فيرس</text><text x=785 y=1290 font-size=72 direction=rtl opacity=${cl((l-1.15)/.25)}>التعريفات</text>`;
+$('#c4').style.transform=`scale(${bk((l-1.7)/.4)})`}
+l=t-T[5];
+if(l>=0){$('#lg').style.transform=`scale(${bk((l-.3)/.5)})`;$('#ph').style.transform=`scale(${bk((l-.6)/.45)*(1+.015*S(t*5))})`;
+$('#v5').innerHTML=`<rect y=1490 width=1080 height=430 fill=#bcdcff />`+[0,2,4,6,3].map((i,k)=>{const u=e((l-.5-k*.12)/.5);return app(i,160+k*190,1405-Math.abs(S(l*5+k*.8))*30+(1-u)*600,0,.95,{ph:l*2+k})}).join('')}
+};seek(0)</script></body></html>
