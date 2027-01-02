@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><meta charset=utf8><link rel=stylesheet href=base.css><style>
+html{direction:ltr;overflow:hidden}body{height:1920px;background:#1b1446;direction:ltr;position:relative;color:#fff}
+section{position:absolute;inset:0;overflow:hidden;visibility:hidden}svg{position:absolute;inset:0;width:1080px;height:1920px}
+.t{position:absolute;left:40px;right:40px;text-align:center;font-weight:900;line-height:1.28;white-space:nowrap;direction:rtl}
+.y{color:#ffc53d}text{font-family:C;font-weight:900;text-anchor:middle;fill:#1b1446}
+.chip{left:0;right:0;margin:auto;width:max-content;padding:2px 50px 12px;line-height:1.55!important;border-radius:20px;background:#ffc53d;color:#1b1446}</style><body>
+<svg id=bg></svg>
+<section id=s0><svg id=v0></svg><div class=t style="top:225px;font-size:106px">الفلاشة فاضية<br><span class=y>ومش بتاخد الملف؟</span></div></section>
+<section id=s1><svg id=v1></svg><div class=t style="top:225px;font-size:104px">نظامها <span class=ltr>FAT32</span><br><span class=y>آخره 4 جيجا للملف</span></div></section>
+<section id=s2 style="background:#0c6b62"><svg id=v2></svg><div class=t style="top:225px;font-size:124px">قبل أي حاجة<br><span class=y>انسخ اللي عليها</span></div><div class="t chip" id=c2 style="top:1390px;font-size:68px">الفورمات بيمسح كله</div></section>
+<section id=s3 style="background:#ef6a3a"><svg id=v3></svg><div class=t style="top:225px;font-size:86px">كليك يمين على الفلاشة<br><span style="color:#1b1446"><span class=ltr>Format</span> واختار <span class=ltr>exFAT</span></span></div></section>
+<section id=s4><svg id=v4></svg><div class=t style="top:220px;font-size:112px">دلوقتي الكبير<br><span class=y>بيدخل عادي</span></div></section>
+<section id=s5><svg id=v5></svg><img src=logo.png id=lg style="position:absolute;width:340px;left:370px;top:210px;border-radius:50%"><div class=t style="top:565px;font-size:104px">أكبر ملف عندك<br><span class=y>كام جيجا؟</span></div>
+<div class=t id=ph style="direction:ltr;left:70px;right:70px;top:860px;font-size:120px;background:#ffc53d;color:#1b1446;border-radius:30px;line-height:1.5">01094477694</div><div class=t style="top:1055px;font-size:58px">العامرية، الإسكندرية</div></section>
+<script>
+const N='#1b1446',T=[0,3.8,9,12.8,17.8,21.6,26],$=q=>document.querySelector(q),cl=x=>Math.min(1,Math.max(0,x)),e=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)},
+bk=x=>{x=cl(x);return x?1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2):0},mix=(a,b,p)=>a+(b-a)*p,S=Math.sin,pulse=(l,a,d=.3)=>S(Math.PI*cl((l-a)/d));
+const wheel=(x,r,rot)=>`<g transform="translate(${x} ${-r}) rotate(${rot})"><circle r=${r} fill=${N} stroke=#fff stroke-width=6 /><path d="M0 ${-r+14}V${r-14}M${-r+14} 0H${r-14}" stroke=#fff stroke-width=6 /></g>`;
+// شاحنة متجهة للشمال، الحمولة ارتفاعها = حجم الملف
+const truck=(x,h,w,c,a,b,rot,s=0,sad=0)=>`<g transform="translate(${x} 1400)"><g transform="translate(0 ${-Math.abs(S(rot/28))*5}) skewX(${s})">
+<path d="M-205 -35V-120q0 -12 8 -22l40 -48q8 -10 22 -10h65v165z" fill=#ff5d73 stroke=${N} stroke-width=9 stroke-linejoin=round /><path d="M-180 -118l32 -42q6 -8 16 -8h24v50z" fill=#d9f3ff stroke=${N} stroke-width=7 stroke-linejoin=round />
+<circle cx=-195 cy=-66 r=11 fill=#ffe89a /><path d="M-160 -70q18 ${sad?-20:20} 40 0" stroke=${N} stroke-width=7 fill=none stroke-linecap=round /><rect x=-75 y=-52 width=${w+85} height=22 fill=${N} />
+<rect x=-60 y=${-h} width=${w} height=${h-46} rx=14 fill=${c} stroke=${N} stroke-width=9 /><path d="M-60 ${-h+34}H${w-60}" stroke=${N} stroke-width=7 />
+<text x=${w/2-60} y=${-h/2-(a?8:-6)} font-size=${a?76:64} direction=rtl>${a||b}</text>${a?`<text x=${w/2-60} y=${-h/2+78} font-size=92>${b}</text>`:''}</g>${wheel(-140,36,-rot)}${w>200?wheel(w-180,36,-rot):''}${wheel(w-100,36,-rot)}</g>`;
+// الفلاشة: مبنى مقطوع من الجنب وبوابته ليها ارتفاع
+let uid=0;const drive=(gy,name,lim,ok,mid='',sh=0)=>{const c=ok?'#2fd18b':'#8b6cff';const id='hz'+(uid++%9);return `<g transform="translate(${sh} 0)"><rect x=85 y=575 width=190 height=170 fill=#dfe5f2 stroke=${N} stroke-width=10 /><rect x=117 y=620 width=42 height=42 fill=${N} /><rect x=201 y=620 width=42 height=42 fill=${N} />
+<path d="M-60 1405V735H390a60 60 0 0 1 60 60V1405z" fill=${c} stroke=${N} stroke-width=10 /><rect x=-60 y=850 width=500 height=550 fill=#2a1f66 /><path d="M180 850L60 1400H330z" fill=#ffe89a opacity=.16 /><rect x=150 y=846 width=60 height=16 fill=#ffe89a />${[1,2,3].map(k=>`<path d="M0 ${860+k*135}H${ok?0:60}" stroke=#4c3da0 stroke-width=8 />`).join('')}
+<rect x=20 y=760 width=340 height=82 rx=16 fill=#fff stroke=${N} stroke-width=8 /><text x=190 y=824 font-size=62>${name}</text></g>${mid}
+<g transform="translate(${sh} 0)"><path d="M396 846H450V${gy}H396z" fill=${c} stroke=${N} stroke-width=9 /><clipPath id=${id}><rect x=396 y=${gy-70} width=54 height=70 /></clipPath><g clip-path=url(#${id})><rect x=396 y=${gy-70} width=54 height=70 fill=#ffc53d />${[0,1,2,3].map(k=>`<path d="M380 ${gy-60+k*34}L470 ${gy-110+k*34}" stroke=${N} stroke-width=14 />`).join('')}</g><rect x=396 y=${gy-70} width=54 height=70 fill=none stroke=${N} stroke-width=8 />${lim}</g>`};
+const cur=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${1.15*(1-.2*k)})" d="M0 0V92L24 70L42 108L62 98L44 62L76 60Z" fill=#fff stroke=${N} stroke-width=9 stroke-linejoin=round />`;
+const pop=(x,y,l,c)=>l>0&&l<.5?[...Array(8)].map((_,k)=>{const a=k*.785+.3,r=40+120*e(l/.5);return `<path d="M${x+Math.cos(a)*r} ${y+S(a)*r}l${Math.cos(a)*34} ${S(a)*34}" stroke=${c} stroke-width=14 stroke-linecap=round opacity=${1-l*2} />`}).join(''):'';
+const sky=(t,m=1)=>`<rect width=1080 height=1920 fill=#1b1446 />`+[...Array(34)].map((_,k)=>`<circle cx=${(k*317)%1080} cy=${(k*191)%1150} r=${2+k%4} fill=#fff opacity=${.25+.35*Math.abs(S(t*1.5+k))} />`).join('')+
+(m?`<circle cx=930 cy=650 r=70 fill=#ffe89a /><circle cx=900 cy=632 r=62 fill=#1b1446 />`:'')+
+`<path d="M0 1250Q200 1040 430 1210T820 1150T1080 1230V1420H0z" fill=#2d2270 /><path d="M0 1330Q260 1190 560 1320T1080 1290V1420H0z" fill=#3b2d8c /><rect y=1400 width=1080 height=520 fill=#0f0a2e /><rect y=1400 width=1080 height=12 fill=#6a58c8 />`+
+[...Array(7)].map((_,k)=>`<rect x=${k*200-60} y=1500 width=110 height=16 rx=8 fill=#ffc53d />`).join('');
+const go=(l,a,d,x0,x1)=>mix(x0,x1,cl((l-a)/d));
+window.seek=t=>{$('#bg').innerHTML=sky(t,t<T[5]);
+for(let i=0;i<6;i++){const s=$('#s'+i),on=t>=T[i]&&(i==5||t<T[i+1]+((i==1||i==2||i==3)?.45:0));s.style.visibility=on?'visible':'hidden';s.style.zIndex=i;if(on){const p=io((t-T[i])/.45);s.style.clipPath=i==2||i==3?`inset(0 0 0 ${(1-p)*100}%)`:i==4?`inset(0 ${(1-p)*100}% 0 0)`:'none'}}
+if(t>=T[4]&&t<T[4]+.45)$('#s4').style.background='#1b1446';else $('#s4').style.background='none';
+let l=t;
+if(l<T[1]){ // يخبط، يرجع، يخبط تاني
+const K=[[0,830],[.55,517],[1.5,760],[1.95,517],[9,517]];let x=830;for(let k=1;k<K.length;k++)if(l>=K[k-1][0]){const p=cl((l-K[k-1][0])/(K[k][0]-K[k-1][0]));x=mix(K[k-1][1],K[k][1],k==2?io((p-.3)/.7):p*p)}
+const h=pulse(l,.55,.35)+pulse(l,1.95,.35);
+$('#v0').innerHTML=drive(1100,'32GB','',0,truck(x+18*h,480,330,'#ffc53d','فيلم','6GB',x*1.2,3.5*h,1),-10*h)+pop(455,960,l-.55,'#ffc53d')+pop(455,960,l-1.95,'#ffc53d')+
+(l>2.3?`<g transform="translate(190 1010) scale(${bk((l-2.3)/.35)})"><circle r=88 fill=#ff4d5e stroke=#fff stroke-width=10 /><path d="M-36 -36L36 36M36 -36L-36 36" stroke=#fff stroke-width=24 stroke-linecap=round /></g>`:'')}
+l=t-T[1];
+if(l>=0&&l<5.7){const u=bk((l-.5)/.4)*(1-io((l-2.95)/.25)),x3=l<4?mix(1420,517,io((l-3)/.9)):517,h=pulse(l,3.85,.35);
+const lim=`<g transform="translate(560 1100) scale(${u} 1)" opacity=${cl(u)}><path d="M-60 0H430" stroke=#ff5d73 stroke-width=10 stroke-dasharray="26 18" /></g><g transform="translate(900 ${1030}) scale(${u})"><rect x=-130 y=-62 width=260 height=112 rx=22 fill=#ff5d73 stroke=#fff stroke-width=8 /><text y=20 font-size=78 style="fill:#fff">4GB</text></g>`;
+const a=go(l,.7,1.3,1250,-330),b=go(l,1.7,1.4,1250,-400);
+$('#v1').innerHTML=drive(1100,'FAT32','',0,truck(a,215,200,'#7fe0ff','','1GB',a*1.2)+truck(b,270,230,'#9df0b8','','3GB',b*1.2)+(l>3?truck(x3+18*h,480,330,'#ffc53d','فيلم','6GB',x3*1.2,3.5*h,1):''),-10*h)+lim+pop(455,960,l-3.85,'#ff5d73')}
+l=t-T[2];
+if(l>=0&&l<4.3){const F=['#ffc53d','#ff5d73','#7fe0ff','#fff','#b79bff'];
+const doc=(x,y,r,c,k)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-52 -66H22L52 -36V66H-52z" fill=${c} stroke=${N} stroke-width=9 stroke-linejoin=round /><path d="M22 -66V-36H52" fill=none stroke=${N} stroke-width=8 />${k%2?`<path d="M-28 -6H28M-28 18H28M-28 42H8" stroke=${N} stroke-width=9 />`:`<path d="M-34 44L-8 4L10 26L20 14L36 44z" fill=${N} />`}</g>`;
+let h='',n=0;F.forEach((c,k)=>{const p=(l-.5-k*.42)/.75;if(p>=1)n++;if(p>0&&p<1){const q=io(p);h+=doc(mix(845,330,q),mix(960,1010,q)-S(Math.PI*q)*260,-q*360,c,k)}});
+$('#v2').innerHTML=`<rect y=1330 width=1080 height=590 fill=#084f49 /><g transform="translate(845 ${1330+6*S(l*14)*(n<5?1:0)})"><rect x=-60 y=-470 width=120 height=110 fill=#dfe5f2 stroke=${N} stroke-width=10 /><rect x=-38 y=-440 width=26 height=30 fill=${N} /><rect x=12 y=-440 width=26 height=30 fill=${N} /><rect x=-100 y=-370 width=200 height=370 rx=34 fill=#8b6cff stroke=${N} stroke-width=10 />${F.map((c,k)=>k>=(l-.5)/.42?`<rect x=-66 y=${-62-k*52} width=132 height=38 rx=10 fill=${c} />`:'').join('')}</g>`+
+`<g transform="translate(330 1330)"><rect x=-235 y=-380 width=470 height=340 rx=26 fill=${N} /><rect x=-212 y=-357 width=424 height=294 rx=10 fill=#d9fff6 />${F.map((c,k)=>k<n?`<g transform="translate(${-130+(k%3)*130} ${-285+Math.floor(k/3)*130}) scale(${.72*bk((l-1.25-k*.42)/.3)})">${doc(0,0,0,c,k)}</g>`:'').join('')}<path d="M-290 -40H290L270 0H-270z" fill=#dfe5f2 stroke=${N} stroke-width=9 stroke-linejoin=round /></g>`+h;
+$('#c2').style.transform=`scale(${bk((l-1.9)/.4)})`}
+l=t-T[3];
+if(l>=0&&l<5.5){const A=[1,2.25,3.5],open=l>A[0]&&l<A[1]+.2,ch=l>A[1],go2=l>A[2],P=[[0,930,1380],[.9,800,910],[1.35,800,910],[2.05,640,1150],[2.5,640,1150],[3.3,640,1290],[9,640,1290]];
+let x=930,y=1380;for(let k=1;k<P.length;k++)if(l>=P[k-1][0]){const p=io((l-P[k-1][0])/(P[k][0]-P[k-1][0]));x=mix(P[k-1][1],P[k][1],p);y=mix(P[k-1][2],P[k][2],p)}
+const pr=cl((l-A[2]-.15)/.9),on=(l>1.9&&!ch)||ch;
+$('#v3').innerHTML=`<rect x=100 y=620 width=880 height=800 rx=40 fill=#a83c14 /><rect x=90 y=600 width=900 height=800 rx=40 fill=#fff7ec stroke=${N} stroke-width=11 /><path d="M95 720V640a35 35 0 0 1 35-35H950a35 35 0 0 1 35 35V720z" fill=${N} /><text x=540 y=690 font-size=70 style="fill:#fff">Format</text><path d="M905 642l40 40m0 -40l-40 40" stroke=#fff stroke-width=10 stroke-linecap=round />
+<text x=160 y=818 font-size=58 style="text-anchor:start">File system</text><rect x=150 y=850 width=780 height=136 rx=24 fill=${ch?'#ffe08a':'#fff'} stroke=${N} stroke-width=9 /><text x=200 y=944 font-size=80 style="text-anchor:start">${ch?'exFAT':'FAT32'}</text><path d="M840 902l28 30l28 -30" stroke=${N} stroke-width=13 fill=none stroke-linecap=round stroke-linejoin=round />
+<g transform="translate(540 1285) scale(${1+.05*pulse(l,2.6,.4)-.08*pulse(l,A[2])})"><rect x=-390 y=-65 width=780 height=130 rx=28 fill=${ch?'#12a06a':'#c9c3b8'} />${go2?`<rect x=-390 y=-65 width=${780*pr} height=130 rx=28 fill=#0b7a50 />`:''}<text y=26 font-size=76 style="fill:#fff">${pr>=1?'✓':'Start'}</text></g>`+
+(open?`<g transform="translate(150 1000) scale(1 ${e((l-A[0])/.25)})"><rect width=780 height=250 rx=24 fill=#fff stroke=${N} stroke-width=9 />${['NTFS','exFAT'].map((n,k)=>`${k&&on?`<rect x=14 y=130 width=752 height=106 rx=16 fill=#ffc53d />`:''}<text x=50 y=${88+k*118} font-size=72 style="text-anchor:start" opacity=${k?1:.5}>${n}</text>`).join('')}</g>`:'')+cur(x,y,A.reduce((q,a)=>q+pulse(l,a-.12),0))}
+l=t-T[4];
+if(l>=0&&l<3.8){const o=bk((l-.45)/.5),x=l<1.1?760:mix(760,-420,Math.pow(cl((l-1.1)/1.5),1.6));
+$('#v4').innerHTML=drive(mix(1100,905,o),'exFAT','',1,truck(x,480,330,'#ffc53d','فيلم','6GB',x*1.2))+(l>2.3?`<g transform="translate(740 1060) scale(${bk((l-2.3)/.4)})"><circle r=150 fill=#2fd18b stroke=#fff stroke-width=14 /><path d="M-66 4L-18 54L70 -46" stroke=#fff stroke-width=36 fill=none stroke-linecap=round stroke-linejoin=round /></g>`:'')}
+l=t-T[5];
+if(l>=0){$('#lg').style.transform=`scale(${bk((l-.05)/.45)})`;$('#ph').style.transform=`scale(${bk((l-.4)/.45)*(1+.015*S(t*5))})`;
+const a=go(l,0,4.4,1300,-300);$('#v5').innerHTML=truck(a,170,200,'#7fe0ff','','1GB',a*1.2)}
+};seek(0)</script></body></html>
